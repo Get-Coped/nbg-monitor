@@ -1398,7 +1398,7 @@
   },
   "last_ok": "2026-12-04T17:42:19.780701+04:00",
   "baseline_at": "2026-09-14T14:55:49.659799+04:00",
-  "fails": 1,
+  "fails": 2,
   "last_error": "Latest check could not verify the NBG list",
   "pending_removals": {},
   "pending_documents": {},
