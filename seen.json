@@ -2379,8 +2379,8 @@
     }
   ],
   "outbox": [],
-  "last_digest_at": "2026-12-16T12:07:49.779009+04:00",
-  "last_digest_date": "2026-12-16",
+  "last_digest_at": "2026-12-17T03:30:04.570905+04:00",
+  "last_digest_date": "2026-12-17",
   "digest_counts": {
     "bonds": 49,
     "issuers": 22,
@@ -2397,5 +2397,5 @@
     },
     "last_refresh_attempt": "2026-11-09T13:45:00.242120+04:00"
   },
-  "last_digest_window": "2026-12-15T21:00:00+04:00"
+  "last_digest_window": "2026-12-16T21:00:00+04:00"
 }
