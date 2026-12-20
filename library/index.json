@@ -1,0 +1,542 @@
+{
+ "https://nbg.gov.ge/fm/cm/issuers/approved_docs_28/liberty-ge1230003190.pdf": {
+  "isin": "GE1230003190",
+  "issuer": "სს ლიბერთი ბანკი",
+  "kind": "share",
+  "reason": "Scanned/image PDF: text extraction unavailable; OCR not enabled.",
+  "sha256": "3b6a75de09d57c1e0b2c2ba64bd20c5e5b5a7d933c757c21f6a3f1694534a090",
+  "status": "scanned"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/approved_docs_28/metro-euphoria-ge1100003932.pdf": {
+  "isin": "GE1100003932",
+  "issuer": "მეტრო ეიფორია ჰოტელ ბათუმი",
+  "kind": "share",
+  "reason": "Scanned/image PDF: text extraction unavailable; OCR not enabled.",
+  "sha256": "a6d056346893ff1d22c22fb3ef2666e811487dd8d4bccfeb722cea36730f1590",
+  "status": "scanned"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/approved_docs_28/nikora-trade-ge1100003551.pdf": {
+  "isin": "GE1100003551",
+  "issuer": "ნიკორა ტრეიდი",
+  "kind": "share",
+  "reason": "Scanned/image PDF: text extraction unavailable; OCR not enabled.",
+  "sha256": "1356d721b2e0a61d6ca6fa7172e91232655d324a0985c8f460a91a9f7b96d56f",
+  "status": "scanned"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/approved_docs_28/vtb-ge1100000029.pdf": {
+  "isin": "GE1100000029",
+  "issuer": "ვითიბი ბანკი ჯორჯია",
+  "kind": "share",
+  "reason": "Scanned/image PDF: text extraction unavailable; OCR not enabled.",
+  "sha256": "e1ecbfe951f87b157816462d6af8f0bb098bc6a23ff422715312afe8d54d0dac",
+  "status": "scanned"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2024/02-prospectus-mbc-23-12-24-signed.pdf": {
+  "chars": 507496,
+  "file": "68f17d1495019c56f572.json.gz",
+  "isin": "GE2700605019",
+  "issuer": "სს მიკრობანკი ემბისი",
+  "kind": "bond",
+  "pages": 201,
+  "sha256": "68f17d1495019c56f572d261626c898eaae927508499cae8419f1d2d787c67ad",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2024/bb-prospectus-final-signed-immaterial-2.pdf": {
+  "chars": 181495,
+  "file": "aa38dfdd52aed166b0f1.json.gz",
+  "isin": "GE2700604855",
+  "issuer": "სს ბაზის ბანკი",
+  "kind": "bond",
+  "pages": 67,
+  "sha256": "aa38dfdd52aed166b0f11fa0c3d1fafe225f59b14b1f63eae4578eed6885cbba",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2024/ch64-ობლიგაციების-საბოლოო-პროსპექტი-eur-signed-signed.pdf": {
+  "chars": 416538,
+  "file": "2fef34c8915c285614b9.json.gz",
+  "isin": "GE2700604889",
+  "issuer": "შპს ჭავჭავაძის 64ბ",
+  "kind": "bond",
+  "pages": 206,
+  "sha256": "2fef34c8915c285614b93dc4749cfcfc9470702e14dff6b476b0e4834b69e701",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2024/ch64-ობლიგაციების-საბოლოო-პროსპექტი-usd-signed-signed.pdf": {
+  "chars": 416579,
+  "file": "16399e790dace56bdc4e.json.gz",
+  "isin": "GE2700604897",
+  "issuer": "შპს ჭავჭავაძის 64ბ",
+  "kind": "bond",
+  "pages": 206,
+  "sha256": "16399e790dace56bdc4e1283a5528976cd74aef6cd822572fff182f525e49b23",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2024/nikora-trade-prospectus-final-signed-signed.pdf": {
+  "chars": 489389,
+  "file": "cf3d453728bfb889df89.json.gz",
+  "isin": "GE2700604921",
+  "issuer": "სს ნიკორა ტრეიდი",
+  "kind": "bond",
+  "pages": 186,
+  "sha256": "cf3d453728bfb889df89b23c5b72b9fdc46854e21752be7072537432ec3130c9",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2024/tegeta/ობლიგაციების-საბოლოო-პროსპექტი-თეგეტა-5m-usd-3-signed.pdf": {
+  "chars": 492335,
+  "file": "55a020ffd73f0c1f4362.json.gz",
+  "isin": "GE2700604996",
+  "issuer": "შპს თეგეტა მოტორსი",
+  "kind": "bond",
+  "pages": 202,
+  "sha256": "55a020ffd73f0c1f43627b4cf12646dfa97b2b2bfab2388eb6beed2764d661e5",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2025/nikora-trade-final-prospectus-signed2507.pdf": {
+  "chars": 489699,
+  "file": "177f44ab1c85b51ecf2e.json.gz",
+  "isin": "GE2700605142",
+  "issuer": "სს ნიკორა ტრეიდი",
+  "kind": "bond",
+  "pages": 186,
+  "sha256": "177f44ab1c85b51ecf2e5b51371c19bd53e4e5ce50d5555903fa615ef02633c7",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2025/tegeta-motors-final-prospectus-50m-signed250425.pdf": {
+  "chars": 553936,
+  "file": "3a6e65b96221f5e5043b.json.gz",
+  "isin": "GE2700605068",
+  "issuer": "შპს თეგეტა მოტორსი",
+  "kind": "bond",
+  "pages": 196,
+  "sha256": "3a6e65b96221f5e5043b1dbee117494db31d3d09bee2b9d017d224fccff86ee6",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2025/ემისიის-პროსპექტი-liberty-signed.pdf": {
+  "chars": 552871,
+  "file": "e61b28bb4e04b0aed2c0.json.gz",
+  "isin": "GE2700704879",
+  "issuer": "სს ლიბერთი ბანკი",
+  "kind": "bond",
+  "pages": 224,
+  "sha256": "e61b28bb4e04b0aed2c061a5b1a44b8986b925c0026158efc637fa09a5db04d4",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2025/ემისიის-პროსპექტი-მპ-დეველოპმენტი-17-7m-usd-signed0304.pdf": {
+  "chars": 479165,
+  "file": "0419f5368ed76264f7ba.json.gz",
+  "isin": "GE2700605035",
+  "issuer": "შპს მპ დეველოპმენტი",
+  "kind": "bond",
+  "pages": 191,
+  "sha256": "0419f5368ed76264f7ba36a3b1448564350c8d7459e8f85b4a7e1fb04128ea10",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2025/ემისიის-საბოლოო-პროსპექტი-სს-სილქ-ბანკი.pdf": {
+  "chars": 475289,
+  "file": "40a809a5c91f0df12f15.json.gz",
+  "isin": "GE2700604673",
+  "issuer": "სს სილქ ბანკი",
+  "kind": "bond",
+  "pages": 194,
+  "sha256": "40a809a5c91f0df12f15930a6d662a70a6970de117cc616504053cbf302440e5",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2025/მიკრობანკი-ემბისი-ობლიგაციების-ემისიის-პროსპექტი.pdf": {
+  "chars": 533177,
+  "file": "f2c5acff65ee9991c319.json.gz",
+  "isin": "GE2700605209",
+  "issuer": "სს მიკრობანკი ემბისი",
+  "kind": "bond",
+  "pages": 214,
+  "sha256": "f2c5acff65ee9991c319faa7a29ec383a5400199f69031949ed2ab935ff563ad",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2025/მიკრობანკი-ემბისი-ობლიგაციების-ემისიის-პროსპექტი240925.pdf": {
+  "chars": 517655,
+  "file": "1a61e0be545bbb20707e.json.gz",
+  "isin": "GE2700605050",
+  "issuer": "სს მიკრობანკი ემბისი",
+  "kind": "bond",
+  "pages": 216,
+  "sha256": "1a61e0be545bbb20707e3762bfbcbb70bca4e1bba86867fcb5660ce7bb30459b",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2025/ობლიგაციების-ემისიის-პროსპექტი-საბოლოო-შპს-აი-ჯი-euro1112.pdf": {
+  "chars": 448056,
+  "file": "9ec17009780733d721f3.json.gz",
+  "isin": "GE2700605266",
+  "issuer": "შპს აი ჯი დეველოფმენტ ჯორჯია",
+  "kind": "bond",
+  "pages": 174,
+  "sha256": "9ec17009780733d721f32d875f6406055194c041581cd241167c85d99912f92e",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2025/ობლიგაციების-ემისიის-პროსპექტი-საბოლოო-შპს-აი-ჯი-usd1112.pdf": {
+  "chars": 448094,
+  "file": "ebac750460b92d59ba57.json.gz",
+  "isin": "GE2700605258",
+  "issuer": "შპს აი ჯი დეველოფმენტ ჯორჯია",
+  "kind": "bond",
+  "pages": 174,
+  "sha256": "ebac750460b92d59ba570a771942932eb6d84d377b2f77f3a551046086c03057",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2025/ობლიგაციების-საბოლოო-პროსპექტი-თეგეტა-10m-usd-signed0804.pdf": {
+  "chars": 492886,
+  "file": "3d84f827fcf9cbc71697.json.gz",
+  "isin": "GE2700605043",
+  "issuer": "შპს თეგეტა მოტორსი",
+  "kind": "bond",
+  "pages": 202,
+  "sha256": "3d84f827fcf9cbc71697bece1a4ec60544392da45d3c6de6a9fca10766be5115",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2025/რიკო-ექსპრესი-ემისიის-საბოლოო-პროსპექტი-signed041225.pdf": {
+  "chars": 406651,
+  "file": "18ea4f6487c9d9609e92.json.gz",
+  "isin": "GE2700605233",
+  "issuer": "შპს მიკროსაფინანსო ორგანიზაცია რიკო ექსპრესი",
+  "kind": "bond",
+  "pages": 170,
+  "sha256": "18ea4f6487c9d9609e9287f18ac7123608eadc3194230b9da52c2e4f05ac7c9d",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2025/სს-თიბისი-ლიზინგი-ობლიგაციების-საბოლოო-პროსპექტი1112.pdf": {
+  "chars": 570223,
+  "file": "7079f5d5bc1cdb1e14c5.json.gz",
+  "isin": "GE2700605274",
+  "issuer": "სს თიბისი ლიზინგი",
+  "kind": "bond",
+  "pages": 204,
+  "sha256": "7079f5d5bc1cdb1e14c5a0ef57d376a361ee3db82a10ed4bc3d3bca15c8e20d3",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2025/სს-თიბისი-ლიზინგი-ობლიგაციების-საბოლოო-პროსპექტი15-m-usd121225.pdf": {
+  "chars": 570227,
+  "file": "af1f9ff38af7ca512067.json.gz",
+  "isin": "GE2700605316",
+  "issuer": "სს თიბისი ლიზინგი",
+  "kind": "bond",
+  "pages": 204,
+  "sha256": "af1f9ff38af7ca5120675509d968a77dbfbe120cd93217f3669690dc27706fe7",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2025/სს-ლიბერთი-ბანკი-ემისიის-პროსპექტი-at1.pdf": {
+  "chars": 620668,
+  "file": "fa938f1d9c81c8a6e0c4.json.gz",
+  "isin": "GE2700004981",
+  "issuer": "სს ლიბერთი ბანკი",
+  "kind": "bond",
+  "pages": 240,
+  "sha256": "fa938f1d9c81c8a6e0c4287dbae546f19248d60eee6d6e970deb68c4b05b1c5f",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2025/სს-ნიკორა-ემისიის-პროსპექტი2409.pdf": {
+  "chars": 535660,
+  "file": "c9e0e674ed6c0147f4e1.json.gz",
+  "isin": "GE2700605183",
+  "issuer": "სს ნიკორა მენეჯმენტ ჯგუფი",
+  "kind": "bond",
+  "pages": 217,
+  "sha256": "c9e0e674ed6c0147f4e1ea14bbb6812842b5cf9ffa5657b642013021efa4526d",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2025/სს-საქართველოს-ბანკი-ობლიგაციების-ემისიის-საბოლოო-პროსპექტი-signed3012.pdf": {
+  "chars": 163752,
+  "file": "7f074f19e36e236844f5.json.gz",
+  "isin": "GE2700505359",
+  "issuer": "სს საქართველოს ბანკი",
+  "kind": "bond",
+  "pages": 57,
+  "sha256": "7f074f19e36e236844f55c0fabc025b5ef5da9addc83ee914e36b49c0ac81326",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2025/სს-საქართველოს-ჯანდაცვის-ჯგუფი-ობლიგაციების-პროსპექტი170925.pdf": {
+  "chars": 741365,
+  "file": "934db7ada230c29b88c6.json.gz",
+  "isin": "GE2700605175",
+  "issuer": "სს საქართველოს ჯანდაცვის ჯგუფი",
+  "kind": "bond",
+  "pages": 280,
+  "sha256": "934db7ada230c29b88c6266e8176925b14a2e5211dad3a76e882bd52925803d4",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2025/შპს-ალმა-საბოლოო-პროსპექტი-euro-signed.pdf": {
+  "chars": 615017,
+  "file": "f03990b609f28d412979.json.gz",
+  "isin": "GE2700605126",
+  "issuer": "შპს ალმა",
+  "kind": "bond",
+  "pages": 238,
+  "sha256": "f03990b609f28d4129796947a6babccc80fa8fdc86908d2af7b0c34ba7a391e9",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2025/შპს-ალმა-საბოლოო-პროსპექტი-usd-signed.pdf": {
+  "chars": 615035,
+  "file": "effe13700963a6980ac4.json.gz",
+  "isin": "GE2700605134",
+  "issuer": "შპს ალმა",
+  "kind": "bond",
+  "pages": 238,
+  "sha256": "effe13700963a6980ac4208a6ef45262aacf68908f886cd2b5bcbeec1f71db93",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2025/შპს-გუდაური-ლოჯი-ობლიგაციების-ემისიის-პროსპექტი0210.pdf": {
+  "chars": 408700,
+  "file": "f755878e92657d5b63a2.json.gz",
+  "isin": "GE2700605191",
+  "issuer": "შპს გუდაური ლოჯი",
+  "kind": "bond",
+  "pages": 153,
+  "sha256": "f755878e92657d5b63a25ae6760140b562d299dae75e95564091af3d6b47ffd5",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2025/შპს-ენერჯი-დეველოფმენტ-ჯორჯია-საბოლოო-პროსპექტი.pdf": {
+  "chars": 530199,
+  "file": "f5a0bb4d43890a233385.json.gz",
+  "isin": "GE2700605084",
+  "issuer": "შპს ენერჯი დეველოფმენტ ჯორჯია",
+  "kind": "bond",
+  "pages": 204,
+  "sha256": "f5a0bb4d43890a233385375180d778ad77137f85bcde3ac399b90c4cd893e4f8",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2025/შპს-თეგეტა-მოტორსი-საბოლოო-პროსპექტი1512.pdf": {
+  "chars": 619140,
+  "file": "113a413cc3cdcd90eb07.json.gz",
+  "isin": "GE2700605282",
+  "issuer": "შპს თეგეტა მოტორსი",
+  "kind": "bond",
+  "pages": 228,
+  "sha256": "113a413cc3cdcd90eb0719e09054163f6ac9a07736838ba5906ad33c96bd350f",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2025/შპს-ნოვა-საბოლოო-პროსპექტი1512.pdf": {
+  "chars": 631413,
+  "file": "f35ce5e51fcb582d807f.json.gz",
+  "isin": "GE2700605332",
+  "issuer": "შპს ნოვა",
+  "kind": "bond",
+  "pages": 230,
+  "sha256": "f35ce5e51fcb582d807f25a6ef29944b1fcc8500ecdd93a31997c512e4f764aa",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/3004/შპს-თეგეტა-მოტორსი-ემისიის-პროსპექტი-3-5-mln-euro1.pdf": {
+  "chars": 639295,
+  "file": "4e4d5bbd73d4e7f53d63.json.gz",
+  "isin": "GE2700605456",
+  "issuer": "შპს თეგეტა მოტორსი",
+  "kind": "bond",
+  "pages": 235,
+  "sha256": "4e4d5bbd73d4e7f53d63a64d39ee05f157e4c68cd46f3cef059eeef8c5955b5a",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/3004/შპს-თეგეტა-მოტორსი-ემისიის-პროსპექტი-7-5-mln-euro.pdf": {
+  "chars": 639299,
+  "file": "f4c69dcf8074abd58e4f.json.gz",
+  "isin": "GE2700605449",
+  "issuer": "შპს თეგეტა მოტორსი",
+  "kind": "bond",
+  "pages": 235,
+  "sha256": "f4c69dcf8074abd58e4f3bb1f2e6f8526fa7eb528f030a1036683aa5bed45c88",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/ობლიგაციების-ემისიის-პროსპექტი-nbg-final-clean-signed-eur2008.pdf": {
+  "chars": 505223,
+  "file": "562337f8a7bc0d33d62a.json.gz",
+  "isin": "GE2700605605",
+  "issuer": "შპს ჭავჭავაძის 64ბ",
+  "kind": "bond",
+  "pages": 195,
+  "sha256": "562337f8a7bc0d33d62ac939891e9e4234a8f5a0d065e379a264c9818a14bf61",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/ობლიგაციების-ემისიის-პროსპექტი-nbg-final-clean-signed-usd2008.pdf": {
+  "chars": 505298,
+  "file": "7c839adcf0434c9963e9.json.gz",
+  "isin": "GE2700605613",
+  "issuer": "შპს ჭავჭავაძის 64ბ",
+  "kind": "bond",
+  "pages": 195,
+  "sha256": "7c839adcf0434c9963e9bf78bb612fad0eb632eec8e827b33396255e8f3d76a1",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/ობლიგაციების-ემისიის-საბოლოო-პროსპექტი-შპს-აი-ჯი-39-5-მლნ-აშშ-დოლარი0807.pdf": {
+  "chars": 448007,
+  "file": "caa442edcfc8758a3479.json.gz",
+  "isin": "GE2700605548",
+  "issuer": "შპს აი ჯი დეველოფმენტ ჯორჯია",
+  "kind": "bond",
+  "pages": 174,
+  "sha256": "caa442edcfc8758a3479286d145a448591000231e7b68b0c48cf4157dc077422",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/რიკო-ექსპრესი-საბოლოო-პროსპექტი1609.pdf": {
+  "chars": 636391,
+  "file": "9dcc4d8f0fec7019073c.json.gz",
+  "isin": "GE2700605621",
+  "issuer": "შპს მიკროსაფინანსო ორგანიზაცია რიკო ექსპრესი",
+  "kind": "bond",
+  "pages": 229,
+  "sha256": "9dcc4d8f0fec7019073ca9a12d4ba0474c4f1d0fa0cf2bcc862008a82d152f3a",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/სს-თიბისი-ლიზინგი-ობლიგაციების-ემისიის-საბოლოო-პროსპექტი19.pdf": {
+  "chars": 625258,
+  "file": "276095e0c027ad568693.json.gz",
+  "isin": "GE2700605373",
+  "issuer": "სს თიბისი ლიზინგი",
+  "kind": "bond",
+  "pages": 220,
+  "sha256": "276095e0c027ad5686930220229e19f51a3cca7f1f421c3a017b1158dd8af5fe",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/სს-თიბისი-ლიზინგი-ობლიგაციების-საბოლოო-პროსპექტი2011.pdf": {
+  "chars": 570494,
+  "file": "2da756751b9cc910e42a.json.gz",
+  "isin": "GE2700605654",
+  "issuer": "სს თიბისი ლიზინგი",
+  "kind": "bond",
+  "pages": 205,
+  "sha256": "2da756751b9cc910e42ae1e7c4ccbd028b59227cc8e2c7fe6c982840742aba42",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/სს-საქართველოს-ბანკი-ობლიგაციების-ემისიის-პროსპექტი3004.pdf": {
+  "chars": 163261,
+  "file": "0e450ff7460e9de92a7b.json.gz",
+  "isin": "GE2700505433",
+  "issuer": "სს საქართველოს ბანკი",
+  "kind": "bond",
+  "pages": 57,
+  "sha256": "0e450ff7460e9de92a7be138d1cfdd1cbd7f664fdc7ef756b8f256e78268f9db",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/სს-საქართველოს-ბანკი-ობლიგაციების-ემისიის-საბოლოო-პროსპექტი-45m-0712.pdf": {
+  "chars": 163891,
+  "file": "97a327e2d1b3629d6c32.json.gz",
+  "isin": "GE2700505680",
+  "issuer": "სს საქართველოს ბანკი",
+  "kind": "bond",
+  "pages": 57,
+  "sha256": "97a327e2d1b3629d6c326d99c85ef63efdf509b137db53eb9d75994a325ece7c",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/შპს-აი-ჯი-ობლიგაციების-ემისიის-წინასწარი-პროსპექტი-signed.pdf": {
+  "chars": 614078,
+  "file": "bbcd368efb694ede5171.json.gz",
+  "isin": "",
+  "issuer": "შპს აი ჯი დეველოფმენტ ჯორჯია",
+  "kind": "bond",
+  "pages": 222,
+  "sha256": "bbcd368efb694ede5171fe1cadedaac65a9ae259a6eb955ad63a6937fcae1053",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/შპს-თეგეტა-მოტორსი-ემისიის-საბოლოო-პროსპექტი-15-mln-usd2506.pdf": {
+  "chars": 639543,
+  "file": "2372c8e9e61dc549ea8e.json.gz",
+  "isin": "GE2700605522",
+  "issuer": "შპს თეგეტა მოტორსი",
+  "kind": "bond",
+  "pages": 235,
+  "sha256": "2372c8e9e61dc549ea8eb6c3641b1b46f3366313a6f2d0d27db94ef2630ced4d",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/შპს-თეგეტა-მოტორსი-ემისიის-საბოლოო-პროსპექტი-5-mln-usd2506.pdf": {
+  "chars": 639335,
+  "file": "e5e288387684212dffaf.json.gz",
+  "isin": "GE2700305537",
+  "issuer": "შპს თეგეტა მოტორსი",
+  "kind": "bond",
+  "pages": 235,
+  "sha256": "e5e288387684212dffaf45ab09bad64b667ad895aa7f765c95c49a88ec12f0ce",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/შპს-ლოპოტა-ობლიგაციების-ემისიის-საბოლოო-პროსპექტი-euro1008.pdf": {
+  "isin": "GE2700605597",
+  "issuer": "შპს „ლოპოტა“",
+  "kind": "bond",
+  "reason": "PDF text could not be parsed; review the linked document.",
+  "sha256": "7a7a81e727975bd423a5ad3bbcd2b08a143e219490730d7f36e3e57ca96c8604",
+  "status": "unreadable"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/შპს-ლოპოტა-ობლიგაციების-ემისიის-საბოლოო-პროსპექტი-usd1008.pdf": {
+  "chars": 534276,
+  "file": "c93e751968d95d05c85a.json.gz",
+  "isin": "GE2700605589",
+  "issuer": "შპს „ლოპოტა“",
+  "kind": "bond",
+  "pages": 189,
+  "sha256": "c93e751968d95d05c85a4a118e4a3fddc2feb477b96f1eb68bd426071ed0b0a1",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/შპს-ლოპოტა-ობლიგაციების-ემისიის-საბოლოო-პროსპექტი08.pdf": {
+  "chars": 533269,
+  "file": "17d1ce11bf82ddccfa8c.json.gz",
+  "isin": "GE2700505391",
+  "issuer": "შპს ლოპოტა",
+  "kind": "bond",
+  "pages": 189,
+  "sha256": "17d1ce11bf82ddccfa8c00dc6d2f2d385005a3926f95842d28addfd5c338a9be",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/შპს-მპ-დეველოპმენტი-საბოლოო-პროსპექტი-5-3მ-eur.pdf": {
+  "chars": 515934,
+  "file": "ad8a1008cbad732bb102.json.gz",
+  "isin": "GE2700505565",
+  "issuer": "შპს „მპ დეველოპმენტი“",
+  "kind": "bond",
+  "pages": 184,
+  "sha256": "ad8a1008cbad732bb102b859a84aa0e6a369e3e2c3b1947b6eb70bf9efa8a175",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/შპს-მპ-დეველოპმენტი-საბოლოო-პროსპექტი-6-3მ-usd.pdf": {
+  "chars": 515976,
+  "file": "f4536afd01a9a057bc71.json.gz",
+  "isin": "GE2700505573",
+  "issuer": "შპს „მპ დეველოპმენტი“",
+  "kind": "bond",
+  "pages": 184,
+  "sha256": "f4536afd01a9a057bc712b95866c1236ff7c3635c91edaf23fa89f0507f319f5",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/შპს-ნუტრიმაქსი-საბოლოო-პროსპექტი-290526.pdf": {
+  "chars": 465739,
+  "file": "3807f963a92deae20d1d.json.gz",
+  "isin": "GE2700605514",
+  "issuer": "შპს ნუტრიმაქსი",
+  "kind": "bond",
+  "pages": 166,
+  "sha256": "3807f963a92deae20d1dda697c430d40ee8b9273812aff6374b5a48105ae9817",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/შპს-სელფი-მობაილ-ობლიგაციების-ემისიის-წინასწარი-პროსპექტი-signed.pdf": {
+  "chars": 837824,
+  "file": "871f196165c83c59d2c1.json.gz",
+  "isin": "",
+  "issuer": "შპს სელფი მობაილ",
+  "kind": "bond",
+  "pages": 296,
+  "sha256": "871f196165c83c59d2c1b7b52d3cb01288a10d467af7af38ab4a11ddd7b93415",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/celfie-პროსპექტი-65m.pdf": {
+  "chars": 543185,
+  "file": "a46bd277eca83dcc32e0.json.gz",
+  "isin": "GE2700604608",
+  "issuer": "შპს სელფი მობაილ",
+  "kind": "bond",
+  "pages": 209,
+  "sha256": "a46bd277eca83dcc32e0af90acf8dac63a41bb1e895a1baf24119db78b94a7dd",
+  "status": "ready"
+ },
+ "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/grpo-ობლიგაციების-ემისიის-საბოლოო-პროსპექტი111022.pdf": {
+  "chars": 474414,
+  "file": "d78628a7767fbf62dfd7.json.gz",
+  "isin": "GE2700604186",
+  "issuer": "საქართველოს განახლებადი ენერგიის ოპერაციები",
+  "kind": "bond",
+  "pages": 170,
+  "sha256": "d78628a7767fbf62dfd7d898d33bb21345653c0f21a4724027e9ff0418863f72",
+  "status": "ready"
+ }
+}
