@@ -216,21 +216,40 @@ def read_pdf(content):
     return {"status": "ready", "terms": terms, "sha256": hashlib.sha256(content).hexdigest()}
 
 
-def fetch_terms(url):
+def page_texts(content, max_pages=800):
+    """Plain text of every page, for search. Empty pages stay as '' so indexes match PDF pages."""
+    reader = PdfReader(io.BytesIO(content))
+    if reader.is_encrypted:
+        return []
+    out = []
+    for page in reader.pages[:max_pages]:
+        try:
+            text = (page.extract_text() or "") if '/Contents' in page else ""
+        except Exception:
+            text = ""
+        out.append(re.sub(r"[ \t]+", " ", text).strip())
+    return out
+
+
+def fetch_pdf(url, max_bytes=MAX_BYTES):
     # No redirects to arbitrary sites and no unbounded retries/downloads.
     url = document_url(url)
-    with requests.get(url, headers=HEADERS, timeout=(10, 45), stream=True, allow_redirects=False) as response:
+    with requests.get(url, headers=HEADERS, timeout=(10, 90), stream=True, allow_redirects=False) as response:
         response.raise_for_status()
         if 300 <= response.status_code < 400:
             raise ValueError("PDF redirect needs review")
-        if int(response.headers.get("Content-Length", "0")) > MAX_BYTES:
+        if int(response.headers.get("Content-Length", "0")) > max_bytes:
             raise ValueError("PDF exceeds 20 MB extraction limit")
         data = bytearray()
         for chunk in response.iter_content(65536):
             data.extend(chunk)
-            if len(data) > MAX_BYTES:
+            if len(data) > max_bytes:
                 raise ValueError("PDF exceeds 20 MB extraction limit")
-    return read_pdf(bytes(data))
+    return bytes(data)
+
+
+def fetch_terms(url):
+    return read_pdf(fetch_pdf(url))
 
 
 def enrich(state, now, fetcher=fetch_terms, limit=2):
