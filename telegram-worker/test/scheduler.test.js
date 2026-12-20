@@ -28,7 +28,8 @@ function network(options={}) {
       return typeof o.page==="number"?new Response("blocked",{status:o.page}):new Response(o.page);
     }
     if(url.includes("api.telegram.org"))return Response.json({ok:true,result:{}});
-    if(url.includes("/actions/runs?"))return Response.json({workflow_runs:url.includes("status=queued")?o.queued:[]});
+    if(url.includes("/actions/runs?"))return Response.json({workflow_runs:url.includes("status=queued")?o.queued:[]},
+      {headers:o.expiry?{"github-authentication-token-expiration":o.expiry}:{}});
     if(url.includes("/workflows/monitor.yml/runs"))return Response.json({workflow_runs:o.runs});
     if(url.endsWith("/workflows/monitor.yml/dispatches"))return new Response(null,{status:o.dispatch});
     throw Error("Unexpected network request: "+url);
@@ -178,14 +179,61 @@ test("the evening check runs once a day, weekends included",async()=>{
   assert.equal(n.polls(),0);
 });
 
-test("an expired GitHub token is reported once and does not lose the change",async()=>{
+test("an expired GitHub token is reported once a day and does not lose the change",async()=>{
   const h=hub(),n=network({dispatch:401});
   for(const t of ["10:00","10:02","10:04","10:06"])await tick(h,at(MON+"T"+t),n.net);
   assert.equal(n.notices().length,1);
-  assert.match(n.notices()[0].text,/GitHub is not starting jobs/);
+  assert.match(n.notices()[0].text,/token has expired/);
+  assert.match(n.notices()[0].text,/repeats daily/);
+  await tick(h,at(MON+"T21:00"),n.net);                    // same day: no repeat
+  assert.equal(n.notices().length,1);
+  await tick(h,at("2026-11-17T10:00"),n.net);               // next day: reminded again
+  assert.equal(n.notices().length,2);
+  assert.match(n.notices()[1].text,/token has expired/);
   n.o.dispatch=204;
-  await tick(h,at(MON+"T10:08"),n.net);
+  await tick(h,at("2026-11-17T10:02"),n.net);
   assert.equal((await h.storage.get("scheduler")).pending.tries,1);
+  assert.match(n.notices()[2].text,/access restored/);
+  assert.equal(n.notices().length,3);
+});
+
+test("other GitHub failures are reported without blaming the token",async()=>{
+  const h=hub(),n=network({dispatch:500});
+  for(const t of ["10:00","10:02","10:04"])await tick(h,at(MON+"T"+t),n.net);
+  assert.equal(n.notices().length,1);
+  assert.match(n.notices()[0].text,/GitHub is not starting jobs/);
+  assert.match(n.notices()[0].text,/HTTP 500/);
+});
+
+test("the owner is warned 14 and 3 days before the token expires, once each",async()=>{
+  const h=hub(),n=network({expiry:"2027-01-04 08:00:00 UTC"});
+  const evening=day=>tick(h,at(day+"T20:45"),n.net);       // one GitHub start per evening
+  await evening("2026-12-01");                              // 34 days left: quiet
+  assert.equal(n.notices().length,0);
+  assert.match(await status(h),/GitHub token expires: 4 Jan 2027/);
+  await evening("2026-12-22");                              // 13 days left
+  await evening("2026-12-23");
+  assert.equal(n.notices().length,1);
+  assert.match(n.notices()[0].text,/expires 4 Jan 2027/);
+  assert.match(n.notices()[0].text,/13 days left/);
+  await evening("2027-01-02");                              // 2 days left
+  await evening("2027-01-03");
+  assert.equal(n.notices().length,2);
+  assert.match(n.notices()[1].text,/2 days left/);
+  n.o.expiry="2028-01-03 08:00:00 UTC";                     // renewed
+  await evening("2027-01-04");
+  assert.equal(n.notices().length,2);
+  assert.match(await status(h),/GitHub token expires: 3 Jan 2028/);
+  await evening("2027-12-25");                              // next cycle warns again
+  assert.equal(n.notices().length,3);
+  assert.equal(n.notices().every(m=>m.chat_id==="123"),true);
+});
+
+test("a token without an expiry header causes no warnings",async()=>{
+  const h=hub(),n=network();
+  await tick(h,at(MON+"T20:45"),n.net);
+  assert.equal(n.notices().length,0);
+  assert.match(await status(h),/not reported yet/);
 });
 
 test("a flapping page is throttled instead of starting hundreds of jobs",async()=>{
