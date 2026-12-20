@@ -37,6 +37,17 @@ A removal still needs two consecutive successful checks, so it is confirmed by t
 
 A code/configuration deployment also performs one check. There is no browser, automatic WAF bypass, paid AI API, paid OCR service or external database. Standard GitHub-hosted runners on public repositories are currently free under [GitHub's billing rules](https://docs.github.com/en/actions/concepts/billing-and-usage). The polling fits the Workers Free plan (three of its five cron triggers per account). **Changing the schedule means editing `telegram-worker/wrangler.toml` and `telegram-worker/src/scheduler.js`, then rerunning the deployment workflow.**
 
+## Prospectus library
+
+Documents already on the NBG page when the monitor started were never read. The **Read all listed prospectuses** workflow (`backfill.yml`, run manually) reads every PDF currently listed, one download about every 20 seconds:
+
+- bond prospectuses without terms get them, so **Bond terms** in the bot covers every listed bond;
+- the full text of every PDF is stored in `library/` (one gzip file per document, page numbers preserved, `library/index.json` as the map) for search;
+- scanned PDFs without a text layer are recorded as needing OCR, which is not enabled;
+- no alerts are sent and no publication events are recorded.
+
+The run stops after 40 minutes and saves its progress; rerunning it continues where it stopped and skips finished documents. Because the repository is public, the stored text is public too; it is the text of documents NBG already publishes.
+
 ## Prospectus terms
 
 For **new document URLs only**, the monitor downloads the PDF and extracts text locally. At most **two new PDF attempts per check**, up to **20 MB** and the **first 60 physical PDF pages** per document. Successful results are cached in `seen.json`; unchanged documents are not downloaded again. A failed download/extraction gets at most three attempts, at least twelve hours apart. Reaching a limit never suppresses the publication alert.
