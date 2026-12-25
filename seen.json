@@ -493,18 +493,6 @@
       ],
       "date": "2024-12-26"
     },
-    "nbg:545": {
-      "source_id": "545",
-      "id": "202177205",
-      "issuer": "შპს თეგეტა მოტორსი",
-      "type": "ობლიგაცია",
-      "kind": "bond",
-      "isin": "GE2700604996",
-      "documents": [
-        "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2024/tegeta/ობლიგაციების-საბოლოო-პროსპექტი-თეგეტა-5m-usd-3-signed.pdf"
-      ],
-      "date": "2024-12-18"
-    },
     "nbg:618": {
       "source_id": "618",
       "id": "203828304",
@@ -720,6 +708,18 @@
       "isin": "GE1100000532",
       "documents": [],
       "date": "2000-01-01"
+    },
+    "nbg:545": {
+      "source_id": "545",
+      "id": "202177205",
+      "issuer": "შპს თეგეტა მოტორსი",
+      "type": "ობლიგაცია",
+      "kind": "bond",
+      "isin": "GE2700604996",
+      "documents": [
+        "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2024/tegeta/ობლიგაციების-საბოლოო-პროსპექტი-თეგეტა-5m-usd-3-signed.pdf"
+      ],
+      "date": "2024-12-18"
     }
   },
   "observed_rows": {
@@ -1215,18 +1215,6 @@
       ],
       "date": "2024-12-26"
     },
-    "nbg:545": {
-      "source_id": "545",
-      "id": "202177205",
-      "issuer": "შპს თეგეტა მოტორსი",
-      "type": "ობლიგაცია",
-      "kind": "bond",
-      "isin": "GE2700604996",
-      "documents": [
-        "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2024/tegeta/ობლიგაციების-საბოლოო-პროსპექტი-თეგეტა-5m-usd-3-signed.pdf"
-      ],
-      "date": "2024-12-18"
-    },
     "nbg:618": {
       "source_id": "618",
       "id": "203828304",
@@ -1444,11 +1432,13 @@
       "date": "2000-01-01"
     }
   },
-  "last_ok": "2026-12-25T18:42:22.095131+04:00",
+  "last_ok": "2026-12-25T18:44:23.475290+04:00",
   "baseline_at": "2026-09-14T14:55:49.659799+04:00",
   "fails": 0,
   "last_error": "",
-  "pending_removals": {},
+  "pending_removals": {
+    "nbg:545": 1
+  },
   "pending_documents": {},
   "documents": {
     "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/რიკო-წინასწარი-პროსპექტი-signed.pdf": {
