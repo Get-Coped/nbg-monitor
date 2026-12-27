@@ -135,6 +135,14 @@ test("saved question fetches GitHub and replies only to configured chat",async()
   assert.equal(sent.chat_id,"123");assert.match(sent.text,/Bond entries: <b>3/);
   assert.ok(calls.every(c=>!c.url.includes("nbg.gov.ge")));
 });
+test("saved data is read with the GitHub token so the repository can be private",async()=>{
+  const {net,calls}=network();
+  await handle(await request(update()),{...env,GITHUB_DISPATCH_TOKEN:"gh-test"},net,null);
+  assert.equal(calls[0].opts.headers.Authorization,"Bearer gh-test");
+  const open=network();
+  await handle(await request(update()),{...env,GITHUB_DISPATCH_TOKEN:undefined},open.net,null);
+  assert.equal(open.calls[0].opts.headers.Authorization,undefined);
+});
 test("duplicate webhook update is acknowledged without duplicate reply",async()=>{
   const {net,calls}=network(),cache=memoryCache();
   await handle(await request(update()),env,net,cache);
