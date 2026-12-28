@@ -17,6 +17,7 @@ export const FALLBACK_EVERY=10*MIN;          // full GitHub check cadence while 
 export const DAILY_CHANGE_CAP=40;            // beyond this, a flapping page is throttled
 export const THROTTLED_EVERY=30*MIN;
 export const MAX_TRIES=3;
+export const EXPIRY_WARN_DAYS=[14,3];          // warn this many days before the token expires
 
 /** Tbilisi is UTC+4 all year. */
 export function tbilisi(now) {
@@ -67,6 +68,40 @@ async function tell(env,net,text) {
   try{await telegram(env,"sendMessage",{chat_id:env.TELEGRAM_CHAT_ID,text,parse_mode:"HTML",disable_web_page_preview:true},net);}catch{}
 }
 
+const dateOnly = ms => new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Tbilisi",day:"numeric",month:"short",year:"numeric"}).format(new Date(ms));
+const RENEW="Regenerate the token on GitHub (Settings → Developer settings → Fine-grained tokens), update ON_DEMAND_GITHUB_TOKEN in the repository's Actions secrets, then rerun the deployment workflow.";
+
+/** GitHub reports a personal access token's expiry on every response it authenticates. */
+export function tokenExpiry(response) {
+  const raw=response?.headers?.get?.("github-authentication-token-expiration");
+  if(!raw)return 0;
+  const t=Date.parse(raw.trim().replace(/ UTC$/,"Z").replace(" ","T"));
+  const parsed=Number.isFinite(t)?t:Date.parse(raw);
+  return Number.isFinite(parsed)?parsed:0;
+}
+
+async function checkExpiry(env,net,s,expires,now) {
+  if(!expires)return;
+  if(s.token_expires!==expires){s.token_expires=expires;s.expiry_warned=0;}   // first seen, or renewed
+  const days=(expires-now)/86400000;
+  const level=EXPIRY_WARN_DAYS.filter(d=>days<=d).pop();
+  if(!level || days<=0 || (s.expiry_warned && s.expiry_warned<=level))return;
+  s.expiry_warned=level;
+  const left=Math.max(1,Math.ceil(days));
+  await tell(env,net,"<b>NBG monitor: GitHub access token expires "+dateOnly(expires)+"</b>\n"+left+" day"+(left===1?"":"s")+" left. After that the bot cannot start alerts or the 21:00 digest on time. "+RENEW);
+}
+
+async function reportFailure(env,net,s,now) {
+  // Told when the third attempt fails, then again each day until it recovers.
+  const day=tbilisi(now).day;
+  if(s.github_fails<3 || s.github_told===day)return;
+  s.github_told=day;
+  const expired=/HTTP 401/.test(s.github_error) || (s.token_expires && now>=s.token_expires);
+  await tell(env,net,expired
+    ?"<b>NBG monitor: GitHub access token has expired</b>\nThe bot cannot start checks or the 21:00 digest, so alerts and the digest arrive hours late through GitHub's backup schedule. "+RENEW+" This reminder repeats daily until it is fixed."
+    :"<b>NBG monitor: GitHub is not starting jobs</b>\nRecent attempts failed ("+s.github_error+"). Alerts and the digest fall back to GitHub's delayed backup schedule. This reminder repeats daily until it is fixed.");
+}
+
 /** Start monitor.yml. Returns "started", "busy" (another job is waiting) or "failed". */
 async function start(env,net,s,mode,now) {
   if(!env.GITHUB_DISPATCH_TOKEN)return "failed";
@@ -75,6 +110,7 @@ async function start(env,net,s,mode,now) {
     for(const status of ["queued","pending"]) {
       const r=await net(repoRoot(env)+"/actions/runs?status="+status+"&per_page=30",{headers:github(env),signal:AbortSignal.timeout(10000)});
       if(!r.ok)throw Error("HTTP "+r.status);
+      if(status==="queued")await checkExpiry(env,net,s,tokenExpiry(r),now);
       if(((await r.json()).workflow_runs || []).some(x=>x.head_branch==="main" && /\/(monitor|on-demand)\.yml$/.test(x.path)))return "busy";
     }
     const r=await net(repoRoot(env)+"/actions/workflows/monitor.yml/dispatches",{method:"POST",headers:github(env),
@@ -83,8 +119,12 @@ async function start(env,net,s,mode,now) {
   }catch(e) {
     s.github_fails=(s.github_fails || 0)+1;
     s.github_error=String(e.message || "request failed").slice(0,40);
-    if(s.github_fails===3)await tell(env,net,"<b>NBG monitor: GitHub is not starting jobs</b>\nThree attempts failed ("+s.github_error+"). If the access token (ON_DEMAND_GITHUB_TOKEN) expired, renew it and rerun the deployment workflow. GitHub's own delayed schedule still runs as a backup.");
+    await reportFailure(env,net,s,now);
     return "failed";
+  }
+  if(s.github_told) {
+    s.github_told="";
+    await tell(env,net,"<b>NBG monitor: GitHub access restored</b>\nThe bot is starting checks and the 21:00 digest on time again.");
   }
   s.github_fails=0;s.github_error="";s.last_start=now;
   return "started";
@@ -205,6 +245,7 @@ export async function status(hub,now=Date.now()) {
     "Last successful poll: "+clock(s.polled),
     "Last page change detected: "+clock(s.changed),
     "Last GitHub job started: "+clock(s.last_start)+(s.github_fails?" — "+s.github_fails+" recent failure(s): "+s.github_error:""),
+    "GitHub token expires: "+(s.token_expires?dateOnly(s.token_expires):"not reported yet"),
     "Last digest confirmed: "+clock(s.digest?.sent)];
   if(s.pending)lines.push("A detected change is being processed now.");
   if(now-s.ticked>26*3600000)lines.push("Warning: the scheduler has not run for over a day.");
