@@ -517,18 +517,6 @@
       ],
       "date": "2024-04-12"
     },
-    "nbg:507": {
-      "source_id": "507",
-      "id": "204450584",
-      "issuer": "შპს სელფი მობაილ",
-      "type": "ობლიგაცია",
-      "kind": "bond",
-      "isin": "GE2700604608",
-      "documents": [
-        "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/celfie-პროსპექტი-65m.pdf"
-      ],
-      "date": "2023-12-25"
-    },
     "nbg:465": {
       "source_id": "465",
       "id": "404642892",
@@ -649,29 +637,17 @@
       "documents": [],
       "date": "2000-01-01"
     },
-    "nbg:633": {
-      "source_id": "633",
-      "id": "202177205",
-      "issuer": "შპს თეგეტა მოტორსი",
+    "nbg:507": {
+      "source_id": "507",
+      "id": "204450584",
+      "issuer": "შპს სელფი მობაილ",
       "type": "ობლიგაცია",
       "kind": "bond",
-      "isin": "GE2700305537",
+      "isin": "GE2700604608",
       "documents": [
-        "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/შპს-თეგეტა-მოტორსი-ემისიის-საბოლოო-პროსპექტი-5-mln-usd2506.pdf"
+        "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/celfie-პროსპექტი-65m.pdf"
       ],
-      "date": "2026-06-25"
-    },
-    "nbg:546": {
-      "source_id": "546",
-      "id": "404967078",
-      "issuer": "სს მიკრობანკი ემბისი",
-      "type": "ობლიგაცია",
-      "kind": "bond",
-      "isin": "GE2700605019",
-      "documents": [
-        "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2024/02-prospectus-mbc-23-12-24-signed.pdf"
-      ],
-      "date": "2024-12-26"
+      "date": "2023-12-25"
     }
   },
   "observed_rows": {
@@ -1191,18 +1167,6 @@
       ],
       "date": "2024-04-12"
     },
-    "nbg:507": {
-      "source_id": "507",
-      "id": "204450584",
-      "issuer": "შპს სელფი მობაილ",
-      "type": "ობლიგაცია",
-      "kind": "bond",
-      "isin": "GE2700604608",
-      "documents": [
-        "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/celfie-პროსპექტი-65m.pdf"
-      ],
-      "date": "2023-12-25"
-    },
     "nbg:465": {
       "source_id": "465",
       "id": "404642892",
@@ -1324,13 +1288,12 @@
       "date": "2000-01-01"
     }
   },
-  "last_ok": "2026-12-28T17:22:46.185131+04:00",
+  "last_ok": "2026-12-28T17:24:24.208157+04:00",
   "baseline_at": "2026-09-14T14:55:49.659799+04:00",
   "fails": 0,
   "last_error": "",
   "pending_removals": {
-    "nbg:633": 1,
-    "nbg:546": 1
+    "nbg:507": 1
   },
   "pending_documents": {},
   "documents": {
@@ -1824,7 +1787,8 @@
       },
       "sha256": "e5e288387684212dffaf45ab09bad64b667ad895aa7f765c95c49a88ec12f0ce",
       "retrieved_at": "2026-12-21T01:03:56.740848+04:00",
-      "backfilled": "2026-12-21T01:03:56.740848+04:00"
+      "backfilled": "2026-12-21T01:03:56.740848+04:00",
+      "announced": true
     },
     "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/შპს-თეგეტა-მოტორსი-ემისიის-საბოლოო-პროსპექტი-15-mln-usd2506.pdf": {
       "status": "ready",
@@ -3387,7 +3351,8 @@
       },
       "sha256": "68f17d1495019c56f572d261626c898eaae927508499cae8419f1d2d787c67ad",
       "retrieved_at": "2026-12-21T01:03:56.740848+04:00",
-      "backfilled": "2026-12-21T01:03:56.740848+04:00"
+      "backfilled": "2026-12-21T01:03:56.740848+04:00",
+      "announced": true
     },
     "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2024/tegeta/ობლიგაციების-საბოლოო-პროსპექტი-თეგეტა-5m-usd-3-signed.pdf": {
       "status": "ready",
@@ -4861,6 +4826,48 @@
       ],
       "previous": {},
       "id": "2e1fa921b8d1f78cabf2a9d5"
+    },
+    {
+      "ts": "2026-12-28T17:24:24.208157+04:00",
+      "kind": "bond_removed",
+      "row": {
+        "source_id": "546",
+        "id": "404967078",
+        "issuer": "სს მიკრობანკი ემბისი",
+        "type": "ობლიგაცია",
+        "kind": "bond",
+        "isin": "GE2700605019",
+        "documents": [
+          "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2024/02-prospectus-mbc-23-12-24-signed.pdf"
+        ],
+        "date": "2024-12-26"
+      },
+      "documents": [
+        "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2024/02-prospectus-mbc-23-12-24-signed.pdf"
+      ],
+      "previous": {},
+      "id": "5f65c89e82cf1a19262ac7ac"
+    },
+    {
+      "ts": "2026-12-28T17:24:24.208157+04:00",
+      "kind": "bond_removed",
+      "row": {
+        "source_id": "633",
+        "id": "202177205",
+        "issuer": "შპს თეგეტა მოტორსი",
+        "type": "ობლიგაცია",
+        "kind": "bond",
+        "isin": "GE2700305537",
+        "documents": [
+          "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/შპს-თეგეტა-მოტორსი-ემისიის-საბოლოო-პროსპექტი-5-mln-usd2506.pdf"
+        ],
+        "date": "2026-06-25"
+      },
+      "documents": [
+        "https://nbg.gov.ge/fm/cm/issuers/დამტკიცებული_დოკუმენტები/2026/შპს-თეგეტა-მოტორსი-ემისიის-საბოლოო-პროსპექტი-5-mln-usd2506.pdf"
+      ],
+      "previous": {},
+      "id": "381bfc05ea4ae7ebcd1c3ddf"
     }
   ],
   "outbox": [],
