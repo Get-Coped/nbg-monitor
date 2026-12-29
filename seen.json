@@ -1324,10 +1324,10 @@
       "date": "2000-01-01"
     }
   },
-  "last_ok": "2026-12-29T13:30:11.816634+04:00",
+  "last_ok": "2026-12-29T16:24:33.440651+04:00",
   "baseline_at": "2026-09-14T14:55:49.659799+04:00",
-  "fails": 1,
-  "last_error": "Latest check could not verify the NBG list",
+  "fails": 0,
+  "last_error": "",
   "pending_removals": {},
   "pending_documents": {},
   "documents": {
