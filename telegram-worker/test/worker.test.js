@@ -25,6 +25,7 @@ test("counts exclude shares and include bonds without ISIN",()=>{
   assert.match(text,/Bond entries: <b>3/);
   assert.match(text,/Preliminary \/ awaiting ISIN: 1/);
   assert.match(text,/Share entries excluded: 1/);
+  assert.match(overview(s,new Date(+now+13*3600000)),/Tap Check NBG now/);
   s.last_error="unverified";assert.match(overview(s,now),/not verified/);
 });
 test("natural questions, slash commands and Georgian/Latin aliases",()=>{

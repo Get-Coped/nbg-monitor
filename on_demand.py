@@ -51,13 +51,19 @@ def run_request(state, mode, request_id, row_key="", now=None, path=monitor.STAT
         else:
             meta["last_refresh_attempt"] = now.isoformat()
             monitor.save_state(state, path)
+            checked = False
             try:
                 rows = monitor.parse_rows(page_fetcher())
                 state, _ = monitor.reconcile(state, rows, now)
+                checked = True
                 lines = overview(state, "Fresh check completed." if not state.get("last_error") else "The changed list still needs confirmation.")
             except Exception:
                 monitor.record_failure(state)
                 lines = overview(state, "NBG could not be checked successfully. The saved list has been retained.")
+            if checked:
+                # Same alert as a scheduled check: key terms included, not hours later.
+                monitor.save_state(state, path)
+                monitor.add_terms(state, now, fetcher)
             meta = state["on_demand"]
             receipts = meta["receipts"]
     else:

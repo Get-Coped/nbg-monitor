@@ -17,8 +17,8 @@ export function stamp(s) {
   return new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Tbilisi",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",hour12:false}).format(d)+" Tbilisi";
 }
 export function freshness(s,now=new Date()) {
-  return "Data checked: "+stamp(s)+(s.last_error || now-new Date(s.last_ok)>12*3600000
-    ? "\nThe latest list is not verified; these are saved figures.":".");
+  return "Data checked: "+stamp(s)+(s.last_error?"\nThe latest list is not verified; these are saved figures."
+    :now-new Date(s.last_ok)>12*3600000?"\nNothing has been checked since then (no automatic checks on weekends). Tap Check NBG now for a fresh list.":".");
 }
 export function overview(s,now=new Date()) {
   const r=bonds(s), shares=Object.values(s.observed_rows ?? s.rows).filter(r=>r.kind==="share").length;

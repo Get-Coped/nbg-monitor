@@ -7,10 +7,13 @@ workers_dev = true
 [vars]
 GITHUB_REPOSITORY = "Get-Coped/nbg-monitor"
 
-# Tbilisi is UTC+4. Two-minute NBG poll 09:00-19:00 (weekdays are filtered in code),
-# one full check at 20:45, and the 21:00 digest with retries through the hour.
+# Tbilisi is UTC+4; these times are UTC. Monday to Friday only: a two-minute NBG poll
+# 09:00-19:00, a ten-minute poll 19:00-23:40 with one full check at 23:50, and the
+# midnight digest with retries through the hour (20:00 UTC is still the same weekday,
+# so Friday's digest arrives at 00:00 on Saturday). Use day names: Cloudflare numbers
+# the week from 1 = Sunday.
 [triggers]
-crons = ["*/2 5-14 * * *", "45 16 * * *", "*/5 17 * * *"]
+crons = ["*/2 5-14 * * MON-FRI", "*/10 15-19 * * MON-FRI", "*/5 20 * * MON-FRI"]
 
 [observability]
 enabled = false

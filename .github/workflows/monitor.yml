@@ -1,15 +1,16 @@
 name: NBG prospectus monitor
 # The Cloudflare Worker reads this title to confirm that a job it started finished.
-run-name: ${{ (inputs.mode == 'digest' || github.event.schedule == '30 17 * * *') && 'NBG digest' || 'NBG check' }}
+run-name: ${{ (inputs.mode == 'digest' || github.event.schedule == '30 20 * * 1-5') && 'NBG digest' || 'NBG check' }}
 
 on:
   schedule:
     # BACKUP ONLY. GitHub starts scheduled jobs hours late and drops some, so the
-    # Cloudflare Worker (telegram-worker/wrangler.toml) starts checks and the 21:00
-    # digest on time through workflow_dispatch. These run if the Worker ever cannot.
-    - cron: "15 4,8,12,16 * * *"
-    # Backup digest: skipped when tonight's 21:00 digest was already delivered.
-    - cron: "30 17 * * *"
+    # Cloudflare Worker (telegram-worker/wrangler.toml) starts checks and the
+    # midnight digest on time through workflow_dispatch. These run if the Worker ever
+    # cannot. Monday to Friday only (UTC; Tbilisi is UTC+4).
+    - cron: "15 4,8,12,16 * * 1-5"
+    # Backup digest, 00:30 Tbilisi: skipped when the midnight digest was delivered.
+    - cron: "30 20 * * 1-5"
   push:
     branches: [main]
     paths: [telegram_relay.py, monitor.py, registry.py, prospectus.py, requirements.txt, .github/workflows/monitor.yml]
@@ -52,8 +53,11 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
           MODE: ${{ inputs.mode }}
         run: |
-          if [ "$SCHEDULE" = "30 17 * * *" ] || [ "$MODE" = "digest" ]; then
+          if [ "$SCHEDULE" = "30 20 * * 1-5" ] || [ "$MODE" = "digest" ]; then
             python monitor.py --digest
+          elif [ -n "$SCHEDULE" ] && [ "$(TZ=Asia/Tbilisi date +%u)" -gt 5 ]; then
+            # GitHub can start Friday's last backup check hours late, on Saturday.
+            echo "Weekend in Tbilisi: backup check skipped."
           else
             python monitor.py
           fi

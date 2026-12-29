@@ -12,7 +12,7 @@ from pathlib import Path
 
 import requests
 
-from prospectus import HEADERS, enrich
+from prospectus import HEADERS, enrich, fetch_terms
 from registry import URL, TBILISI, SourceError, bond_counts, parse_rows
 
 STATE_FILE = Path(__file__).with_name("seen.json")
@@ -331,7 +331,7 @@ def digest_messages(state, now):
     delta = counts["bonds"] - old_counts["bonds"]
     events = [e for e in state["log"] if state.get("last_digest_at", "") < e["ts"] <= now.isoformat() and e["kind"] != "terms_ready"]
     last_ok = datetime.fromisoformat(state["last_ok"])
-    lines = ["<b>NBG DAILY BOND DIGEST</b>", now.strftime("%d %B %Y"), "",
+    lines = ["<b>NBG DAILY BOND DIGEST</b>", digest_day(now).strftime("%A, %d %B %Y"), "",
              f"Bond entries on the NBG page: <b>{counts['bonds']}</b> ({delta:+d} since previous digest)",
              f"Bond issuers: {counts['issuers']}",
              f"With ISIN: {counts['assigned']} · Preliminary / awaiting ISIN: {counts['awaiting_isin']}",
@@ -357,26 +357,35 @@ def digest_messages(state, now):
         lines.append("Latest list not verified: counts are from the last successful check.")
     lines.extend(["", "Last successful check: " + last_ok.strftime("%d %b %H:%M") + " Tbilisi",
                   "Counts describe NBG page entries, not all outstanding bonds in Georgia."])
-    if now.date() == datetime.fromisoformat(state["baseline_at"]).date():
-        lines.append("The corrected baseline was established today; earlier alerts are excluded.")
+    if digest_day(now) <= datetime.fromisoformat(state["baseline_at"]).date():
+        lines.append("The corrected baseline was established that day; earlier alerts are excluded.")
     return chunk_lines(lines), counts
 
 
-def digest_window(now):
-    """The 21:00 Tbilisi boundary this digest belongs to.
+def digest_day(now):
+    """The working day a digest reports: the latest Monday-Friday that has ended.
 
-    One digest per 21:00-to-21:00 window, whatever the calendar date of delivery.
-    A backup run arriving after midnight therefore neither repeats a delivered
-    digest nor uses up the following evening's.
+    The digest goes out at midnight, so it belongs to the day before. Friday's
+    arrives at 00:00 on Saturday; there is none for Saturday or Sunday. However
+    late a backup run arrives, it neither repeats a delivered digest nor uses up
+    the next one.
     """
-    start = now.replace(hour=21, minute=0, second=0, microsecond=0)
-    return (start if now >= start else start - timedelta(days=1)).isoformat()
+    day = now.date() - timedelta(days=1)
+    while day.weekday() > 4:
+        day -= timedelta(days=1)
+    return day
+
+
+def digest_delivered(state, now):
+    # Digests used to go out at 21:00 on the day they covered and stored that
+    # timestamp here, so its date part compares directly with the new value.
+    return state.get("last_digest_window", "")[:10] >= digest_day(now).isoformat()
 
 
 def run_digest(state, now, path, dry_run=False, sender=send_telegram):
     if state.get("v") != VERSION:
         raise RuntimeError("Run one successful check to establish the corrected baseline before the digest")
-    if state.get("last_digest_window") == digest_window(now) and not dry_run:
+    if digest_delivered(state, now) and not dry_run:
         print("Daily digest already delivered.")
         return
     if dry_run:
@@ -393,9 +402,17 @@ def run_digest(state, now, path, dry_run=False, sender=send_telegram):
         pending["sent_chunks"] = i+1
         save_state(state, path)
     state.update(last_digest_at=pending["cutoff"], last_digest_date=now.date().isoformat(),
-                 last_digest_window=digest_window(now), digest_counts=pending["counts"])
+                 last_digest_window=digest_day(now).isoformat(), digest_counts=pending["counts"])
     state.pop("pending_digest")
     save_state(state, path)
+
+
+def add_terms(state, now, fetcher=fetch_terms):
+    """Read new PDFs before alerts are sent; queue a follow-up for delayed ones."""
+    enrich(state, now, fetcher)
+    for url, item in state["documents"].items():
+        if item.pop("followup_due", False):
+            event(state, "terms_ready", item["row"], now, [url])
 
 
 def fetch_html():
@@ -437,10 +454,7 @@ def main():
             print(msg + "\n")
         return
     save_state(updated, args.state)
-    enrich(updated, now)
-    for url, item in updated["documents"].items():
-        if item.pop("followup_due", False):
-            event(updated, "terms_ready", item["row"], now, [url])
+    add_terms(updated, now)
     save_state(updated, args.state)
     flush_outbox(updated, args.state)
 
