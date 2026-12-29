@@ -1,6 +1,6 @@
 # NBG bond publication monitor
 
-Tracks actual bond publications on [NBG's public securities page](https://nbg.gov.ge/supervision/public-companies), with Telegram alerts within minutes during business hours and a daily bond digest at 21:00 Tbilisi. Ordinary page code, rotating link suffixes, issuer website links, name formatting and status-date edits do not produce alerts.
+Tracks actual bond publications on [NBG's public securities page](https://nbg.gov.ge/supervision/public-companies), with Telegram alerts within minutes on working days and a bond digest at midnight Tbilisi, Monday to Friday. Ordinary page code, rotating link suffixes, issuer website links, name formatting and status-date edits do not produce alerts.
 
 ## What gets reported
 
@@ -15,25 +15,27 @@ Shares are excluded from alerts and the bond totals. The digest explicitly shows
 
 ## Schedule and cost
 
-Timing is driven by the Cloudflare Worker's cron triggers, not by GitHub's scheduler. GitHub starts scheduled workflows hours late and drops some of them (in November 2026 the 21:00 digest was arriving between 01:00 and 02:30, and only two of four daily checks ran), so GitHub's schedule is kept only as a backup.
+Timing is driven by the Cloudflare Worker's cron triggers, not by GitHub's scheduler. GitHub starts scheduled workflows hours late and drops some of them (in November 2026 a digest due at 21:00 was arriving between 01:00 and 02:30, and only two of four daily checks ran), so GitHub's schedule is kept only as a backup.
 
 | When (Tbilisi) | What | NBG traffic |
 | --- | --- | --- |
 | Mon–Fri 09:00–19:00, every 2 minutes | Fast poll: the Worker fetches the page and compares a fingerprint of the listed securities | One page request per poll (about 300 a day) |
 | When the fingerprint changes | Full check in GitHub Actions: parsing, PDF terms, Telegram alerts | One page request, plus new PDFs |
-| Every day 20:45 | Full check, so the digest is current; also the daily check on weekends | One page request |
-| Every day 21:00 | Digest from saved data | None |
-| 08:15, 12:15, 16:15, 20:15 and 21:30 | GitHub's own schedule, **backup only**; usually runs hours late | One page request each (none for the digest) |
+| Mon–Fri 19:00–23:40, every 10 minutes | The same poll, because NBG sometimes publishes late in the evening | One page request per poll (29 a night) |
+| Mon–Fri 23:50 | Full check, so the digest is current | One page request |
+| 00:00 after each working day | Digest from saved data; Friday's arrives as Saturday begins | None |
+| Saturday and Sunday | Nothing. **Check NBG now** in the bot still works | None |
+| Mon–Fri 08:15, 12:15, 16:15, 20:15 and 00:30 | GitHub's own schedule, **backup only**; usually runs hours late | One page request each (none for the digest) |
 
-A new publication during business hours normally reaches Telegram about two to four minutes after NBG updates the page: up to two minutes until the next poll, then roughly a minute for GitHub to start the job and extract terms. Outside business hours it is picked up by the 20:45 check, by the first poll at 09:00 on the next working day, or by a backup run. Georgian public holidays are polled like any other weekday.
+A new publication during business hours normally reaches Telegram about two to four minutes after NBG updates the page: up to two minutes until the next poll, then roughly a minute for GitHub to start the job and extract terms. Between 19:00 and midnight it takes up to about twelve minutes. Anything published later, or on a weekend, is picked up by the first poll at 09:00 on the next working day. Georgian public holidays are polled like any other weekday.
 
 The fingerprint covers each record's ID, issuer code, instrument type, ISIN and document links. It ignores the random `?v=` suffix, issuer spelling and status dates, so ordinary page noise starts nothing. The Worker stores the new fingerprint only after GitHub has accepted the job, then confirms that the job succeeded; a failed check is retried up to three times before the owner is told. A job already waiting in GitHub's queue is never displaced.
 
-If the Worker itself cannot read the page (firewall block, timeout, maintenance page) five times in a row, it tells the owner and falls back to a full GitHub check every ten minutes during business hours until polling recovers. If the page changes more than 40 times in one day, further full checks are limited to one every 30 minutes. If GitHub refuses to start jobs three times in a row (for example an expired `ON_DEMAND_GITHUB_TOKEN`), the owner is told once. These notices go to the owner only. The owner can send **/status** to see the last successful poll, the last detected change and the last confirmed digest.
+If the Worker itself cannot read the page (firewall block, timeout, maintenance page) five times in a row, or twice in the evening, it tells the owner and falls back to a full GitHub check every ten minutes until polling recovers. If the page changes more than 40 times in one day, further full checks are limited to one every 30 minutes. If GitHub refuses to start jobs three times in a row (for example an expired `ON_DEMAND_GITHUB_TOKEN`), the owner is told once. These notices go to the owner only. The owner can send **/status** to see the last successful poll, the last detected change and the last confirmed digest, and a warning if the scheduler itself has stopped.
 
-The **21:00 digest** reads saved data and makes no NBG request. It shows bond entries, change from the preceding digest, issuer count, assigned/pending ISINs, and publications/removals since the last digest. Its reporting window continues from the last successfully delivered digest. The Worker starts it at 21:00, confirms delivery and retries through the hour. There is one digest per 21:00-to-21:00 window: a backup run arriving after midnight neither repeats a delivered digest nor uses up the following evening's.
+The **midnight digest** reads saved data and makes no NBG request. It shows bond entries, change from the preceding digest, issuer count, assigned/pending ISINs, and publications/removals since the last digest. Its reporting window continues from the last successfully delivered digest. The Worker starts it at 00:00, confirms delivery and retries through the hour. It is dated with the working day that has just ended, and there is one per working day: a late backup run neither repeats a delivered digest nor uses up the next one.
 
-A removal still needs two consecutive successful checks, so it is confirmed by the next full check (normally 20:45) rather than within minutes.
+A removal still needs two consecutive successful checks, so it is confirmed by the next full check (normally 23:50) rather than within minutes.
 
 A code/configuration deployment also performs one check. There is no browser, automatic WAF bypass, paid AI API, paid OCR service or external database. Standard GitHub-hosted runners on public repositories are currently free under [GitHub's billing rules](https://docs.github.com/en/actions/concepts/billing-and-usage). The polling fits the Workers Free plan (three of its five cron triggers per account). **Changing the schedule means editing `telegram-worker/wrangler.toml` and `telegram-worker/src/scheduler.js`, then rerunning the deployment workflow.**
 

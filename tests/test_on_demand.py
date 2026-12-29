@@ -56,6 +56,33 @@ def test_fresh_refresh_fetches_once_and_queues_real_changes(tmp_path):
     assert result["rows"]["nbg:642"]["isin"] == "GE2700605614"
     assert not result["outbox"]
 
+def test_refresh_alert_carries_the_key_terms_of_a_new_prospectus(tmp_path):
+    before = baseline()
+    del before["rows"][KEY]
+    before["observed_rows"] = dict(before["rows"])
+    for url in source()[KEY]["documents"]:
+        del before["documents"][url]
+    read = Mock(return_value=READY)
+    sent = []
+    result = run_request(before, "refresh", REQUEST, now=NOW+timedelta(hours=4), path=tmp_path/"state.json",
+                         sender=sent.append, page_fetcher=Mock(return_value=FIXTURE.read_text()), fetcher=read)
+    read.assert_called_once()
+    alert = next(m for m in sent if "PRELIMINARY PUBLICATION" in m)
+    assert "Fixed 7–7.25%" in alert and "Extraction pending" not in alert
+    assert not result["outbox"]
+    assert "terms_ready" not in [e["kind"] for e in result["log"]]
+
+def test_refresh_still_alerts_when_the_pdf_cannot_be_read(tmp_path):
+    before = baseline()
+    del before["rows"][KEY]
+    before["observed_rows"] = dict(before["rows"])
+    for url in source()[KEY]["documents"]:
+        del before["documents"][url]
+    sent = []
+    run_request(before, "refresh", REQUEST, now=NOW+timedelta(hours=4), path=tmp_path/"state.json",
+                sender=sent.append, page_fetcher=Mock(return_value=FIXTURE.read_text()), fetcher=Mock(side_effect=RuntimeError("down")))
+    assert any("PRELIMINARY PUBLICATION" in m for m in sent) and any("Fresh check completed" in m for m in sent)
+
 def test_failed_refresh_retains_rows_and_throttles_another_attempt(tmp_path):
     fetch = Mock(side_effect=RuntimeError("unavailable"))
     state = run_request(baseline(), "refresh", REQUEST, now=NOW+timedelta(hours=4),

@@ -275,27 +275,49 @@ def test_dry_run_does_not_write_send_or_download(tmp_path):
     assert statepath.read_bytes()==original
 
 
-def test_digest_is_one_per_21h_window_not_per_calendar_date(tmp_path):
+def test_digest_is_one_per_working_day_however_late_the_backup(tmp_path):
     path = tmp_path/'state.json'
     state = baseline()
     sent = []
-    evening = datetime(2026,11,16,21,0,25,tzinfo=TBILISI)
-    monitor.run_digest(state,evening,path,sender=sent.append)
+    # 16 Nov 2026 is a Monday; its digest goes out at midnight.
+    monitor.run_digest(state,datetime(2026,11,17,0,0,25,tzinfo=TBILISI),path,sender=sent.append)
+    assert len(sent) == 1 and 'Monday, 16 November 2026' in sent[0]
+    # GitHub's delayed backup: same day, nothing repeated.
+    monitor.run_digest(state,datetime(2026,11,17,4,27,tzinfo=TBILISI),path,sender=sent.append)
+    monitor.run_digest(state,datetime(2026,11,17,23,59,tzinfo=TBILISI),path,sender=sent.append)
     assert len(sent) == 1
-    # GitHub's delayed backup arrives after midnight: same window, nothing repeated.
-    monitor.run_digest(state,datetime(2026,11,17,1,27,tzinfo=TBILISI),path,sender=sent.append)
-    monitor.run_digest(state,datetime(2026,11,17,20,59,tzinfo=TBILISI),path,sender=sent.append)
-    assert len(sent) == 1
-    # ...and it has not used up the following evening's digest.
-    monitor.run_digest(state,datetime(2026,11,17,21,0,20,tzinfo=TBILISI),path,sender=sent.append)
-    assert len(sent) == 2
+    # ...and it has not used up the next one.
+    monitor.run_digest(state,datetime(2026,11,18,0,0,20,tzinfo=TBILISI),path,sender=sent.append)
+    assert len(sent) == 2 and 'Tuesday, 17 November 2026' in sent[1]
 
 
-def test_late_digest_from_old_schedule_does_not_block_tonight(tmp_path):
-    # Saved state from the delayed GitHub schedule: delivered 01:27, dated "today".
+def test_no_digest_for_saturday_or_sunday(tmp_path):
+    path = tmp_path/'state.json'
     state = baseline()
-    state['last_digest_at'] = '2026-11-16T01:27:10+04:00'
-    state['last_digest_date'] = '2026-11-16'
     sent = []
-    monitor.run_digest(state,datetime(2026,11,16,21,0,20,tzinfo=TBILISI),tmp_path/'state.json',sender=sent.append)
+    run = lambda *when: monitor.run_digest(state,datetime(*when,tzinfo=TBILISI),path,sender=sent.append)
+    run(2026,11,21,0,0,20)
+    assert len(sent) == 1 and 'Friday, 20 November 2026' in sent[0]
+    # A change found over the weekend (button press) waits for Monday's digest.
+    monitor.event(state,'bond_added',source()['nbg:645'],datetime(2026,11,21,14,tzinfo=TBILISI))
+    run(2026,11,22,0,1); run(2026,11,23,0,1); run(2026,11,23,18,0)
+    assert len(sent) == 1
+    run(2026,11,24,0,0,20)
+    assert len(sent) == 2 and 'Monday, 23 November 2026' in sent[1] and 'Bond entry added: 1' in sent[1]
+
+
+def test_switch_from_the_21h_digest_neither_repeats_nor_skips(tmp_path):
+    path = tmp_path/'state.json'
+    sent = []
+    # Deployed in the daytime: yesterday's 21:00 digest is done, tonight's is due at midnight.
+    state = baseline()
+    state['last_digest_window'] = '2026-12-28T21:00:00+04:00'
+    monitor.run_digest(state,datetime(2026,12,29,15,0,tzinfo=TBILISI),path,sender=sent.append)
+    assert not sent
+    monitor.run_digest(state,datetime(2026,12,30,0,0,20,tzinfo=TBILISI),path,sender=sent.append)
+    assert len(sent) == 1 and 'Tuesday, 29 December 2026' in sent[0]
+    # Deployed after a 21:00 digest had already gone out: nothing more that night.
+    state = baseline()
+    state['last_digest_window'] = '2026-12-29T21:00:00+04:00'
+    monitor.run_digest(state,datetime(2026,12,30,0,0,20,tzinfo=TBILISI),path,sender=sent.append)
     assert len(sent) == 1

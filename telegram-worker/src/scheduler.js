@@ -1,7 +1,8 @@
 /**
- * Reliable timing. Cloudflare cron wakes this every two minutes in Tbilisi business
- * hours, at 20:45 and through the 21:00 hour. GitHub's own schedule runs hours late,
- * so it is only a backup; this module starts the same GitHub workflow on time.
+ * Reliable timing, Monday to Friday only. Cloudflare cron wakes this every two minutes
+ * in Tbilisi business hours, every ten minutes from 19:00, and through the hour after
+ * midnight for the digest. GitHub's own schedule runs hours late, so it is only a
+ * backup; this module starts the same GitHub workflow on time.
  *
  * Fast path: one NBG page request per poll, reduced to a fingerprint of the listed
  * securities. Only a changed fingerprint starts the full check (parsing, PDF terms,
@@ -13,6 +14,7 @@ export const NBG_URL="https://nbg.gov.ge/supervision/public-companies";
 const AGENT="NBG-Publication-Monitor/6 (+https://github.com/Get-Coped/nbg-monitor)";
 const MIN=60000, KEY="scheduler";
 export const POLL_FAILS_BEFORE_FALLBACK=5;   // ten minutes of failed polls
+export const EVENING_FAILS_BEFORE_FALLBACK=2; // evening polls are ten minutes apart
 export const FALLBACK_EVERY=10*MIN;          // full GitHub check cadence while polling is blocked
 export const DAILY_CHANGE_CAP=40;            // beyond this, a flapping page is throttled
 export const THROTTLED_EVERY=30*MIN;
@@ -25,10 +27,13 @@ export function tbilisi(now) {
 }
 export function slot(now) {
   const t=tbilisi(now);
-  if(t.hour===21)return "digest";
-  if(t.hour===20 && t.minute>=45)return "evening";
-  if(t.weekday>=1 && t.weekday<=5 && t.hour>=9 && t.hour<19)return "poll";
-  return "idle";
+  // Midnight closes the working day that has just ended: Friday's digest goes out
+  // at 00:00 on Saturday, and nothing else happens until Monday 09:00.
+  if(t.hour===0)return t.weekday>=2 && t.weekday<=6?"digest":"idle";
+  if(t.weekday<1 || t.weekday>5 || t.hour<9)return "idle";
+  if(t.hour<19)return "poll";
+  if(t.hour===23 && t.minute>=50)return "evening";
+  return t.minute%10===0?"poll":"idle";
 }
 const clock = ms => ms?new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Tbilisi",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(ms))+" Tbilisi":"never";
 
@@ -142,16 +147,17 @@ async function poll(env,net,s,now) {
   }catch(e) {
     s.fails=(s.fails || 0)+1;
     s.error=e.name==="TimeoutError"?"timeout":String(e.message || "request failed").slice(0,40);
-    if(s.fails===POLL_FAILS_BEFORE_FALLBACK) {
+    const limit=tbilisi(now).hour<19?POLL_FAILS_BEFORE_FALLBACK:EVENING_FAILS_BEFORE_FALLBACK;
+    if(!s.fallback && s.fails>=limit) {
       s.fallback=true;
-      await tell(env,net,"<b>NBG monitor: fast polling is not getting through</b>\nThe two-minute poll has failed "+s.fails+" times in a row ("+s.error+"). Until it recovers, a full check runs every 10 minutes in business hours instead, so alerts may be up to about 10 minutes late.");
+      await tell(env,net,"<b>NBG monitor: fast polling is not getting through</b>\nThe page poll has failed "+s.fails+" times in a row ("+s.error+"). Until it recovers, a full check runs every 10 minutes while the monitor is active, so alerts may be up to about 10 minutes late.");
     }
     if(s.fallback && now-(s.last_start || 0)>=FALLBACK_EVERY)await start(env,net,s,"check",now);
     return;
   }
   if(s.fallback) {
     s.fallback=false;
-    await tell(env,net,"<b>NBG monitor: fast polling recovered</b>\nTwo-minute polling is working again.");
+    await tell(env,net,"<b>NBG monitor: fast polling recovered</b>\nPolling is working again.");
   }
   s.fails=0;s.error="";s.polled=now;
   if(print===s.print)return;
@@ -173,7 +179,7 @@ async function digest(env,net,s,now) {
     if(state==="running" || now-d.at<(state==="failed"?MIN:9*MIN))return;
     if(d.tries>=MAX_TRIES) {
       d.done=true;
-      await tell(env,net,"<b>NBG monitor: tonight's digest could not be confirmed</b>\nThree attempts to send the 21:00 digest did not complete. Use Digest now in the menu; GitHub's backup schedule will also retry later tonight.");
+      await tell(env,net,"<b>NBG monitor: tonight's digest could not be confirmed</b>\nThree attempts to send the midnight digest did not complete. Use Digest now in the menu; GitHub's backup schedule will also retry later in the night.");
       return;
     }
   }
@@ -187,7 +193,7 @@ export async function tick(hub,now=Date.now(),net=fetch) {
   const what=slot(now);
   if(what==="poll")await poll(hub.env,net,s,now);
   else if(what==="evening") {
-    // Fresh figures for the digest, and the one daily check on weekends.
+    // Fresh figures for the digest ten minutes later.
     if(s.evening!==tbilisi(now).day && await start(hub.env,net,s,"check",now)==="started")s.evening=tbilisi(now).day;
   }
   else if(what==="digest")await digest(hub.env,net,s,now);
@@ -196,10 +202,13 @@ export async function tick(hub,now=Date.now(),net=fetch) {
   return what;
 }
 
+/** Hours in which the scheduler should be waking up at least every ten minutes. */
+const working = now => {const t=tbilisi(now);return t.weekday>=1 && t.weekday<=5 && t.hour>=9;};
+
 /** Owner-facing summary for /status. */
 export async function status(hub,now=Date.now()) {
   const s=await hub.storage.get(KEY);
-  if(!s?.ticked)return "<b>Monitor status</b>\nThe scheduler has not run yet. It starts with the next two-minute poll in business hours (Mon–Fri 09:00–19:00 Tbilisi).";
+  if(!s?.ticked)return "<b>Monitor status</b>\nThe scheduler has not run yet. It starts with the next two-minute poll in business hours (Mon–Fri from 09:00 Tbilisi).";
   const lines=["<b>Monitor status</b>",
     "Fast polling: "+(s.fallback?"blocked ("+(s.error || "error")+") — full check every 10 minutes instead":s.fails?"retrying ("+s.fails+" failed, "+s.error+")":"working"),
     "Last successful poll: "+clock(s.polled),
@@ -207,7 +216,7 @@ export async function status(hub,now=Date.now()) {
     "Last GitHub job started: "+clock(s.last_start)+(s.github_fails?" — "+s.github_fails+" recent failure(s): "+s.github_error:""),
     "Last digest confirmed: "+clock(s.digest?.sent)];
   if(s.pending)lines.push("A detected change is being processed now.");
-  if(now-s.ticked>26*3600000)lines.push("Warning: the scheduler has not run for over a day.");
-  lines.push("","Polls every 2 minutes, Mon–Fri 09:00–19:00 Tbilisi. One check daily at 20:45. Digest at 21:00.");
+  if(working(now) && working(now-30*MIN) && now-s.ticked>30*MIN)lines.push("Warning: the scheduler stopped. It last ran "+clock(s.ticked)+".");
+  lines.push("","Monday to Friday only (Tbilisi): every 2 minutes 09:00–19:00, every 10 minutes until midnight, digest at 00:00. Nothing runs on Saturday or Sunday.");
   return lines.join("\n");
 }

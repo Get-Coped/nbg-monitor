@@ -16,7 +16,7 @@ class Storage {
 }
 const hub=()=>({storage:new Storage(),env});
 const at=(text)=>+new Date(text+"+04:00");           // Tbilisi wall clock
-const MON="2026-11-16", SAT="2026-11-21";
+const MON="2026-11-16", TUE="2026-11-17", FRI="2026-11-20", SAT="2026-11-21", SUN="2026-11-22", NEXT_MON="2026-11-23";
 
 /** Scriptable network. `page` may be HTML, a status code or "timeout". */
 function network(options={}) {
@@ -44,12 +44,41 @@ test("schedule follows Tbilisi business hours whatever the cron string says",()=
   assert.equal(slot(at(MON+"T08:58")),"idle");
   assert.equal(slot(at(MON+"T09:00")),"poll");
   assert.equal(slot(at(MON+"T18:58")),"poll");
-  assert.equal(slot(at(MON+"T19:00")),"idle");
-  assert.equal(slot(at(SAT+"T11:00")),"idle");
-  assert.equal(slot(at(SAT+"T20:45")),"evening");
-  assert.equal(slot(at(SAT+"T21:00")),"digest");
-  assert.equal(slot(at(MON+"T21:55")),"digest");
-  assert.equal(slot(at(MON+"T22:00")),"idle");
+  assert.equal(slot(at(MON+"T19:00")),"poll");      // ten-minute polls after hours
+  assert.equal(slot(at(MON+"T19:02")),"idle");
+  assert.equal(slot(at(MON+"T22:30")),"poll");
+  assert.equal(slot(at(MON+"T23:40")),"poll");
+  assert.equal(slot(at(MON+"T23:50")),"evening");
+  assert.equal(slot(at(TUE+"T00:00")),"digest");
+  assert.equal(slot(at(TUE+"T00:55")),"digest");
+  assert.equal(slot(at(TUE+"T01:00")),"idle");
+});
+
+test("nothing runs on Saturday or Sunday except Friday's digest at midnight",()=>{
+  assert.equal(slot(at(SAT+"T00:00")),"digest");
+  for(let m=60;m<48*60;m+=2)assert.equal(slot(at(SAT+"T00:00")+m*60000),"idle");
+  assert.equal(slot(at(NEXT_MON+"T00:00")),"idle");  // no Sunday digest
+  assert.equal(slot(at(NEXT_MON+"T08:58")),"idle");
+  assert.equal(slot(at(NEXT_MON+"T09:00")),"poll");
+});
+
+/** Expand the deployed cron strings and replay a week through the scheduler. */
+test("the deployed cron strings wake the scheduler exactly when it has work",()=>{
+  const toml=readFileSync(new URL("../wrangler.toml",import.meta.url),"utf8");
+  const crons=JSON.parse(toml.match(/^crons = (\[.*\])$/m)[1]);
+  const fires=(cron,ms)=>{
+    const d=new Date(ms),[min,hour,dom,month,dow]=cron.split(" ");
+    assert.equal(dom+month+dow,"**MON-FRI");
+    const [a,b=a]=hour.split("-").map(Number),step=min.startsWith("*/")?Number(min.slice(2)):0;
+    return d.getUTCDay()>=1 && d.getUTCDay()<=5 && d.getUTCHours()>=a && d.getUTCHours()<=b && (step?d.getUTCMinutes()%step===0:d.getUTCMinutes()===Number(min));
+  };
+  const total={};
+  for(let t=at(MON+"T00:00");t<at(NEXT_MON+"T00:00")+60*60000;t+=60000) {
+    const hits=crons.filter(c=>fires(c,t)).length, what=slot(t);
+    assert.ok(hits<=1,"two crons at once");
+    if(hits){assert.notEqual(what,"idle",new Date(t).toISOString());total[what]=(total[what] || 0)+1;}
+  }
+  assert.deepEqual(total,{poll:5*(300+29),evening:5,digest:5*12});
 });
 
 test("fingerprint ignores cache suffixes, issuer spelling and dates but sees real changes",async()=>{
@@ -145,37 +174,70 @@ test("a timeout is one failure, not a crash",async()=>{
   assert.match(await status(h),/retrying \(1 failed, timeout\)/);
 });
 
-test("the digest starts at 21:00 once, is confirmed, and retries a failure",async()=>{
+test("the digest starts at midnight once, is confirmed, and retries a failure",async()=>{
   const h=hub(),n=network();
-  await tick(h,at(MON+"T21:00"),n.net);
+  await tick(h,at(TUE+"T00:00"),n.net);
   assert.deepEqual(n.started(),["digest"]);
   assert.equal(n.polls(),0);                        // the digest reads saved data only
-  n.o.runs=[{display_title:"NBG digest",created_at:new Date(at(MON+"T21:00")).toISOString(),status:"completed",conclusion:"failure"}];
-  await tick(h,at(MON+"T21:05"),n.net);
+  n.o.runs=[{display_title:"NBG digest",created_at:new Date(at(TUE+"T00:00")).toISOString(),status:"completed",conclusion:"failure"}];
+  await tick(h,at(TUE+"T00:05"),n.net);
   assert.deepEqual(n.started(),["digest","digest"]);
-  n.o.runs.push({display_title:"NBG digest",created_at:new Date(at(MON+"T21:05")).toISOString(),status:"completed",conclusion:"success"});
-  for(const t of ["21:10","21:15","21:55"])await tick(h,at(MON+"T"+t),n.net);
+  n.o.runs.push({display_title:"NBG digest",created_at:new Date(at(TUE+"T00:05")).toISOString(),status:"completed",conclusion:"success"});
+  for(const t of ["00:10","00:15","00:55"])await tick(h,at(TUE+"T"+t),n.net);
   assert.deepEqual(n.started(),["digest","digest"]);
   assert.equal(n.notices().length,0);
-  await tick(h,at("2026-11-17T21:00"),n.net);       // next evening starts afresh
+  await tick(h,at("2026-11-18T00:00"),n.net);       // next midnight starts afresh
   assert.deepEqual(n.started(),["digest","digest","digest"]);
 });
 
 test("an unconfirmed digest stops after three attempts and tells the owner",async()=>{
   const h=hub(),n=network();
-  for(const t of ["21:00","21:05","21:10","21:15","21:20","21:25","21:30","21:35","21:40"])await tick(h,at(MON+"T"+t),n.net);
+  for(const t of ["00:00","00:05","00:10","00:15","00:20","00:25","00:30","00:35","00:40"])await tick(h,at(TUE+"T"+t),n.net);
   assert.deepEqual(n.started(),["digest","digest","digest"]);
   assert.equal(n.notices().length,1);
   assert.match(n.notices()[0].text,/digest could not be confirmed/);
 });
 
-test("the evening check runs once a day, weekends included",async()=>{
+test("the last check of a working day runs once, and a weekend tick does nothing",async()=>{
   const h=hub(),n=network();
-  await tick(h,at(SAT+"T20:45"),n.net);
-  await tick(h,at(SAT+"T20:45"),n.net);
+  await tick(h,at(FRI+"T23:50"),n.net);
+  await tick(h,at(FRI+"T23:50"),n.net);
   assert.deepEqual(n.started(),["check"]);
-  assert.equal(await tick(h,at(SAT+"T11:00"),n.net),"idle");
+  for(const t of [SAT+"T11:00",SAT+"T23:50",SUN+"T00:00",SUN+"T12:00"])assert.equal(await tick(h,at(t),n.net),"idle");
+  assert.deepEqual(n.started(),["check"]);
   assert.equal(n.polls(),0);
+});
+
+test("a prospectus posted late in the evening starts a check within ten minutes",async()=>{
+  const h=hub(),n=network();
+  await tick(h,at(MON+"T18:58"),n.net);
+  n.o.runs=[{display_title:"NBG check",created_at:new Date(at(MON+"T18:58")).toISOString(),status:"completed",conclusion:"success"}];
+  await tick(h,at(MON+"T22:20"),n.net);
+  assert.deepEqual(n.started(),["check"]);
+  n.o.page=withDocument(FIXTURE,DOC,"leader-credit.pdf");
+  await tick(h,at(MON+"T22:30"),n.net);
+  assert.deepEqual(n.started(),["check","check"]);
+});
+
+test("evening polling falls back after two failures, with one notice",async()=>{
+  const h=hub(),n=network({page:403});
+  await tick(h,at(MON+"T19:00"),n.net);
+  assert.equal(n.notices().length,0);
+  await tick(h,at(MON+"T19:10"),n.net);
+  assert.match(n.notices()[0].text,/not getting through/);
+  await tick(h,at(MON+"T19:20"),n.net);
+  assert.deepEqual(n.started(),["check","check"]);
+  assert.equal(n.notices().length,1);
+});
+
+test("/status says when the scheduler has stopped, but not on Monday morning",async()=>{
+  const h=hub(),n=network();
+  await tick(h,at(MON+"T11:08"),n.net);
+  assert.doesNotMatch(await status(h,at(MON+"T11:20")),/scheduler stopped/);
+  assert.match(await status(h,at(MON+"T12:10")),/scheduler stopped\. It last ran 16 Nov, 11:08 Tbilisi/);
+  await tick(h,at(SAT+"T00:55"),n.net);
+  assert.doesNotMatch(await status(h,at(SUN+"T15:00")),/scheduler stopped/);
+  assert.doesNotMatch(await status(h,at(NEXT_MON+"T09:01")),/scheduler stopped/);
 });
 
 test("an expired GitHub token is reported once and does not lose the change",async()=>{
@@ -204,7 +266,7 @@ test("a flapping page is throttled instead of starting hundreds of jobs",async()
 test("cron reaches the hub; the internal route is not reachable from the internet",async()=>{
   const seen=[];
   const stub={fetch:async(url,opts)=>{seen.push([String(url),JSON.parse(opts.body)]);return new Response("OK");}};
-  await worker.scheduled({cron:"*/2 5-14 * * *",scheduledTime:at(MON+"T10:00")},{FRIENDS:{idFromName:()=>"id",get:()=>stub}});
+  await worker.scheduled({cron:"*/2 5-14 * * MON-FRI",scheduledTime:at(MON+"T10:00")},{FRIENDS:{idFromName:()=>"id",get:()=>stub}});
   assert.deepEqual(seen,[["https://scheduler.internal/tick",{time:at(MON+"T10:00")}]]);
   await worker.scheduled({scheduledTime:1},{});      // no hub configured: nothing to do
   const r=await handle(new Request("https://example.workers.dev/tick",{method:"POST",body:"{}"}),env,async()=>{throw Error("no network");},null,null);
