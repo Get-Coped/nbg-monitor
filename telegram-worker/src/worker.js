@@ -220,8 +220,11 @@ export async function telegram(env,method,payload,net) {
 async function snapshot(env,net) {
   const repo=env.GITHUB_REPOSITORY || "Get-Coped/nbg-monitor";
   if(!/^[\w.-]+\/[\w.-]+$/.test(repo))throw Error("Invalid repository");
+  // Authenticated when a token is configured, so the repository can be private.
+  // The token needs Contents: read-only on this repository.
+  const headers=env.GITHUB_DISPATCH_TOKEN?{Authorization:"Bearer "+env.GITHUB_DISPATCH_TOKEN,"User-Agent":"NBG-Telegram-Requests"}:{};
   const r=await net("https://raw.githubusercontent.com/"+repo+"/main/seen.json",{
-    cf:{cacheTtl:30,cacheEverything:true},signal:AbortSignal.timeout(15000)});
+    headers,cf:{cacheTtl:30,cacheEverything:true},signal:AbortSignal.timeout(15000)});
   if(!r.ok)throw Error("Saved data unavailable");
   const s=await r.json();
   if(s.v!==6 || !s.rows || !s.last_ok)throw Error("Saved data not ready");
