@@ -5218,12 +5218,12 @@
     }
   ],
   "outbox": [],
-  "last_digest_at": "2026-12-31T00:00:46.231197+04:00",
-  "last_digest_date": "2026-12-31",
+  "last_digest_at": "2027-01-01T00:00:39.514638+04:00",
+  "last_digest_date": "2027-01-01",
   "digest_counts": {
-    "bonds": 46,
+    "bonds": 45,
     "issuers": 22,
-    "assigned": 46,
+    "assigned": 45,
     "awaiting_isin": 0,
     "shares": 10
   },
@@ -5236,5 +5236,5 @@
     },
     "last_refresh_attempt": "2026-12-28T22:29:15.412678+04:00"
   },
-  "last_digest_window": "2026-12-30"
+  "last_digest_window": "2026-12-31"
 }
