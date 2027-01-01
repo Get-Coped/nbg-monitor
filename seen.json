@@ -5218,8 +5218,8 @@
     }
   ],
   "outbox": [],
-  "last_digest_at": "2027-01-01T00:00:39.514638+04:00",
-  "last_digest_date": "2027-01-01",
+  "last_digest_at": "2027-01-02T00:00:18.606642+04:00",
+  "last_digest_date": "2027-01-02",
   "digest_counts": {
     "bonds": 45,
     "issuers": 22,
@@ -5236,5 +5236,5 @@
     },
     "last_refresh_attempt": "2026-12-28T22:29:15.412678+04:00"
   },
-  "last_digest_window": "2026-12-31"
+  "last_digest_window": "2027-01-01"
 }
